@@ -1,0 +1,33 @@
+Trace 386d04d7-9839-4aae-aa94-f6935c90c84e
+spans=30 llm_calls=8 total_tokens=7937 total_ms=9221
+
+- [chain] mas-billing  9221 ms tokens=7937
+  - [chain] input_guard  0 ms
+    - [chain] after_input_guard  0 ms
+  - [chain] supervisor  1524 ms tokens=676
+    - [chain] RunnableSequence  1523 ms tokens=676
+      - [llm] ChatOpenAI  1521 ms tokens=676
+      - [chain] RunnableLambda  0 ms
+    - [chain] route  0 ms
+  - [chain] billing  1223 ms tokens=483
+    - [chain] RunnableSequence  1222 ms tokens=483
+      - [llm] ChatOpenAI  1220 ms tokens=483
+      - [chain] RunnableLambda  0 ms
+    - [chain] billing_route  0 ms
+  - [chain] billing  3260 ms tokens=3257
+    - [llm] ChatOpenAI  809 ms tokens=1152
+    - [tool] get_customer  650 ms
+    - [llm] ChatOpenAI  862 ms tokens=1233
+    - [chain] RunnableSequence  932 ms tokens=872
+      - [llm] ChatOpenAI  929 ms tokens=872
+      - [chain] RunnableLambda  1 ms
+    - [chain] billing_route  0 ms
+  - [chain] billing  3150 ms tokens=3521
+    - [llm] ChatOpenAI  743 ms tokens=1214
+    - [tool] lookup_payment  0 ms
+    - [llm] ChatOpenAI  1069 ms tokens=1329
+    - [chain] RunnableSequence  1332 ms tokens=978
+      - [llm] ChatOpenAI  1330 ms tokens=978
+      - [chain] RunnableLambda  0 ms
+    - [chain] billing_route  0 ms
+  - [chain] output_guard  0 ms

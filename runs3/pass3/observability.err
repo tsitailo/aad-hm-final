@@ -1,0 +1,12 @@
+[12/14/26 19:04:42] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/14/26 19:04:42] INFO     Processing request of type           server.py:733
+                             ReadResourceRequest                               
+[12/14/26 19:04:47] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+C:\STUDY\AAD\aad-hm-final\observability.py:77: LangSmithDeprecationWarning: read_run() is deprecated and will be removed after Feb 15, 2027. Use client.runs.retrieve() instead. On Client it is async: await it. In sync code, keep the same Client and run the migrated calls once with asyncio.run(). It returns only the fields in selects=[...]: include "ID" and every field you read. See https://docs.langchain.com/langsmith/smithdb-sdk-migration-runs#runs-retrieve for the migration guide.
+  return client.read_run(run_id).url
+C:\STUDY\AAD\aad-hm-final\observability.py:95: LangSmithDeprecationWarning: list_runs() is deprecated and will be removed after Feb 15, 2027. Use client.runs.query() instead. On Client it is async: await it. In sync code, keep the same Client and run the migrated calls once with asyncio.run(). It returns only the fields in selects=[...]: include "ID" and every field you read. See https://docs.langchain.com/langsmith/smithdb-sdk-migration-query-runs#runs-query for the migration guide.
+  runs = list(client.list_runs(trace_id=str(run_id), project_name=os.getenv("LANGSMITH_PROJECT")))

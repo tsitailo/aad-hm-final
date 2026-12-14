@@ -1,0 +1,60 @@
+Loaded 5 MCP tools: ['get_ticket', 'update_ticket_status', 'search_tickets', 'get_customer', 'get_summary']
+
+[demo-1] (billing) Клієнт C-100: не списано платіж за тариф у вересні 2025. Перевір і скажи, що робити.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1122 ms  tools: -
+    [ 3] billing    planner        1212 ms  tools: -
+    [ 4] billing    executor       2287 ms  tools: get_customer
+    [ 5] billing    replanner       974 ms  tools: -
+    [ 6] billing    executor       1906 ms  tools: lookup_payment
+    [ 7] billing    replanner      1301 ms  tools: -
+  -> agent=billing steps=6 trajectory=7 time=8.9s
+  ANSWER: Платіж за тариф у вересні 2025 для клієнта Олег Петренко (C-100) не був списаний через відмову банком (card_declined). Рекомендуємо перевірити дані картки або звернутися до банку, після чого повторити оплату.
+
+[demo-2] (tech) Пристрій не вмикається після оновлення прошивки. Що робити?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1016 ms  tools: -
+    [ 3] tech       react_step     1118 ms  tools: search_knowledge
+    [ 4] tech       react_step     1888 ms  tools: -
+  -> agent=tech steps=3 trajectory=4 time=4.0s
+  ANSWER: Діагноз: Це типовий збій після оновлення прошивки.
+
+Кроки для вирішення:
+1. Затисніть кнопку живлення на 15 секунд для примусового перезапуску пристрою.
+2. Якщо пристрій все одно не вмикається, спробуйте відновлення через режим recovery (інструкція зазвичай є в документації пристрою).
+
+Якщо ці дії не допоможуть — повідомте, і я підкажу подальші кроки або допоможу створити тікет у підтримку.
+
+[demo-3] (researcher) Які правила повернення коштів за невикористаний період?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1368 ms  tools: -
+    [ 3] researcher search          120 ms  tools: search_knowledge
+    [ 4] researcher grade           781 ms  tools: -
+    [ 5] researcher resource          0 ms  tools: resource:faq://general
+    [ 6] researcher answer         1298 ms  tools: -
+  -> agent=researcher steps=3 trajectory=6 time=3.6s
+  ANSWER: За невикористаний період кошти повертаються пропорційно невикористаним дням. Запит на повернення потрібно подати протягом 14 днів після оплати. Повернення здійснюється на ту саму картку протягом 3-5 робочих днів. Разові послуги не підлягають поверненню [refund-policy].
+
+[demo-4] (tech+MCP) Який статус тікета TKT-002 і хто клієнт?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1260 ms  tools: -
+    [ 3] tech       react_step     3028 ms  tools: get_ticket, get_ticket
+    [ 4] tech       react_step     1364 ms  tools: get_customer
+    [ 5] tech       react_step     1295 ms  tools: -
+    [ 6] guardrail  output_guardrail      0 ms  tools: -
+  -> agent=tech steps=4 trajectory=6 time=7.0s
+  ANSWER: Статус тікета TKT-002: "В роботі" (in_progress).
+Клієнт: Марія Коваленко (рівень обслуговування — silver, email: [EMAIL_REDACTED]).
+
+[demo-5] (MCP) Клієнт C-100: покажи його тікети і перевір платіж за вересень 2025.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1390 ms  tools: -
+    [ 3] tech       react_step     2403 ms  tools: search_tickets, search_tickets
+    [ 4] tech       react_step     2371 ms  tools: -
+  -> agent=tech steps=3 trajectory=4 time=6.2s
+  ANSWER: У клієнта C-100 є такі тікети:
+1. TKT-001: "Не списано платіж за вересень" — статус: відкритий, категорія: оплати, пріоритет: високий.
+2. TKT-003: "Питання про зміну тарифу" — статус: вирішено, категорія: оплати, пріоритет: низький.
+
+Платіж за вересень 2025 року не був списаний — це вже зафіксовано у відкритому тікеті TKT-001. Рекомендую дочекатися оновлення по цьому тікету або звернутися до фінансового відділу для уточнення причин затримки. Якщо потрібна додаткова інформація чи прискорення розгляду — повідомте!
+Trajectory saved: C:\STUDY\AAD\aad-hm-final\trajectory.json (5 runs, 27 steps)

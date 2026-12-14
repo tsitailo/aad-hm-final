@@ -1,0 +1,266 @@
+{
+  "generated_at": "2026-12-14T17:03:02.517271+00:00",
+  "total_runs": 3,
+  "total_steps": 17,
+  "runs": [
+    {
+      "run_id": "hitl-approve-1797267768",
+      "query": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+      "config": {
+        "max_steps": 14,
+        "scenario": "approve"
+      },
+      "started_at": "2026-12-14T17:02:48.863893+00:00",
+      "steps": [
+        {
+          "step_number": 1,
+          "agent_name": "guardrail",
+          "node_name": "input_guardrail",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "passed; rate OK (1/30)",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:48.868356+00:00",
+          "duration_ms": 0,
+          "elapsed_ms": 4
+        },
+        {
+          "step_number": 2,
+          "agent_name": "supervisor",
+          "node_name": "route",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "-> billing: Запит стосується зміни статусу тікета на підставі інформації про платіж конкретного клієнта. Це належить до компетенції billing-агента.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:49.944152+00:00",
+          "duration_ms": 1075,
+          "elapsed_ms": 1080
+        },
+        {
+          "step_number": 3,
+          "agent_name": "billing",
+          "node_name": "planner",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "Викликати update_ticket_status з параметрами: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:51.689122+00:00",
+          "duration_ms": 1744,
+          "elapsed_ms": 2825
+        },
+        {
+          "step_number": 4,
+          "agent_name": "billing",
+          "node_name": "executor",
+          "input": "Викликати update_ticket_status з параметрами: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "очікує підтвердження: ['update_ticket_status']",
+          "tool_calls": [
+            {
+              "name": "update_ticket_status"
+            }
+          ],
+          "timestamp": "2026-12-14T17:02:52.496844+00:00",
+          "duration_ms": 806,
+          "elapsed_ms": 3632
+        },
+        {
+          "step_number": 5,
+          "agent_name": "billing",
+          "node_name": "approval_gate",
+          "input": "approve update_ticket_status {'ticket_id': 'TKT-001', 'new_status': 'resolved', 'reason': 'manual payment'}",
+          "output": "{\"updated\": \"TKT-001\", \"old_status\": \"open\", \"new_status\": \"resolved\", \"reason\": \"manual payment\", \"timestamp\": \"2026-12-14T17:02:53.147707+00:00\"}",
+          "tool_calls": [
+            {
+              "name": "update_ticket_status"
+            }
+          ],
+          "timestamp": "2026-12-14T17:02:53.195513+00:00",
+          "duration_ms": 0,
+          "elapsed_ms": 4331
+        },
+        {
+          "step_number": 6,
+          "agent_name": "billing",
+          "node_name": "replanner",
+          "input": "done",
+          "output": "Статус тікету TKT-001 змінено на \"resolved\" з причиною \"manual payment\". Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Додаткових дій не потрібно.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:54.561920+00:00",
+          "duration_ms": 1365,
+          "elapsed_ms": 5698
+        }
+      ],
+      "finished_at": "2026-12-14T17:02:54.568998+00:00",
+      "total_steps": 6,
+      "total_time_ms": 5705,
+      "stop_reason": "completed",
+      "final_answer": "Статус тікету TKT-001 змінено на \"resolved\" з причиною \"manual payment\". Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Додаткових дій не потрібно."
+    },
+    {
+      "run_id": "hitl-reject-1797267768",
+      "query": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+      "config": {
+        "max_steps": 14,
+        "scenario": "reject"
+      },
+      "started_at": "2026-12-14T17:02:54.569015+00:00",
+      "steps": [
+        {
+          "step_number": 1,
+          "agent_name": "guardrail",
+          "node_name": "input_guardrail",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "passed; rate OK (1/30)",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:54.569964+00:00",
+          "duration_ms": 0,
+          "elapsed_ms": 0
+        },
+        {
+          "step_number": 2,
+          "agent_name": "supervisor",
+          "node_name": "route",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "-> billing: Запит стосується зміни статусу тікета на підставі інформації про платіж конкретного клієнта, що належить до компетенції billing.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:55.564492+00:00",
+          "duration_ms": 994,
+          "elapsed_ms": 995
+        },
+        {
+          "step_number": 3,
+          "agent_name": "billing",
+          "node_name": "planner",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "Викликати update_ticket_status з параметрами: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:56.808562+00:00",
+          "duration_ms": 1242,
+          "elapsed_ms": 2239
+        },
+        {
+          "step_number": 4,
+          "agent_name": "billing",
+          "node_name": "executor",
+          "input": "Викликати update_ticket_status з параметрами: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "очікує підтвердження: ['update_ticket_status']",
+          "tool_calls": [
+            {
+              "name": "update_ticket_status"
+            }
+          ],
+          "timestamp": "2026-12-14T17:02:57.410181+00:00",
+          "duration_ms": 600,
+          "elapsed_ms": 2841
+        },
+        {
+          "step_number": 5,
+          "agent_name": "billing",
+          "node_name": "approval_gate",
+          "input": "reject ['update_ticket_status']",
+          "output": "rejected: потрібна перевірка бухгалтерією",
+          "tool_calls": [
+            {
+              "name": "update_ticket_status"
+            }
+          ],
+          "timestamp": "2026-12-14T17:02:57.417964+00:00",
+          "duration_ms": 0,
+          "elapsed_ms": 2848
+        }
+      ],
+      "finished_at": "2026-12-14T17:02:57.421721+00:00",
+      "total_steps": 5,
+      "total_time_ms": 2852,
+      "stop_reason": "completed",
+      "final_answer": "Дія update_ticket_status відхилена оператором. Причина: потрібна перевірка бухгалтерією."
+    },
+    {
+      "run_id": "hitl-edit-1797267768",
+      "query": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+      "config": {
+        "max_steps": 14,
+        "scenario": "edit"
+      },
+      "started_at": "2026-12-14T17:02:57.421734+00:00",
+      "steps": [
+        {
+          "step_number": 1,
+          "agent_name": "guardrail",
+          "node_name": "input_guardrail",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "passed; rate OK (1/30)",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:57.422520+00:00",
+          "duration_ms": 0,
+          "elapsed_ms": 0
+        },
+        {
+          "step_number": 2,
+          "agent_name": "supervisor",
+          "node_name": "route",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "-> billing: Запит стосується зміни статусу тікета на підставі інформації про платіж конкретного клієнта, що належить до компетенції billing.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:58.624308+00:00",
+          "duration_ms": 1201,
+          "elapsed_ms": 1202
+        },
+        {
+          "step_number": 3,
+          "agent_name": "billing",
+          "node_name": "planner",
+          "input": "Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "Викликати update_ticket_status з параметрами: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:02:59.533328+00:00",
+          "duration_ms": 908,
+          "elapsed_ms": 2111
+        },
+        {
+          "step_number": 4,
+          "agent_name": "billing",
+          "node_name": "executor",
+          "input": "Викликати update_ticket_status з параметрами: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.",
+          "output": "очікує підтвердження: ['update_ticket_status']",
+          "tool_calls": [
+            {
+              "name": "update_ticket_status"
+            }
+          ],
+          "timestamp": "2026-12-14T17:03:00.204279+00:00",
+          "duration_ms": 670,
+          "elapsed_ms": 2782
+        },
+        {
+          "step_number": 5,
+          "agent_name": "billing",
+          "node_name": "approval_gate",
+          "input": "edit update_ticket_status {'ticket_id': 'TKT-001', 'new_status': 'in_progress', 'reason': 'manual payment'}",
+          "output": "{\"updated\": \"TKT-001\", \"old_status\": \"open\", \"new_status\": \"in_progress\", \"reason\": \"manual payment\", \"timestamp\": \"2026-12-14T17:03:00.838788+00:00\"}",
+          "tool_calls": [
+            {
+              "name": "update_ticket_status"
+            }
+          ],
+          "timestamp": "2026-12-14T17:03:00.884190+00:00",
+          "duration_ms": 0,
+          "elapsed_ms": 3462
+        },
+        {
+          "step_number": 6,
+          "agent_name": "billing",
+          "node_name": "replanner",
+          "input": "done",
+          "output": "Статус тікету TKT-001 було змінено на \"in_progress\" з причиною \"manual payment\". Це підтверджено оператором і є остаточним рішенням. Додаткових дій не потрібно.",
+          "tool_calls": [],
+          "timestamp": "2026-12-14T17:03:02.508909+00:00",
+          "duration_ms": 1623,
+          "elapsed_ms": 5087
+        }
+      ],
+      "finished_at": "2026-12-14T17:03:02.514499+00:00",
+      "total_steps": 6,
+      "total_time_ms": 5092,
+      "stop_reason": "completed",
+      "final_answer": "Статус тікету TKT-001 було змінено на \"in_progress\" з причиною \"manual payment\". Це підтверджено оператором і є остаточним рішенням. Додаткових дій не потрібно."
+    }
+  ]
+}

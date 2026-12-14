@@ -1,0 +1,18 @@
+Trace fb71ffce-7b4d-49fb-bff0-c790e643fbb0
+spans=15 llm_calls=3 total_tokens=2035 total_ms=3904
+
+- [chain] mas-researcher  3904 ms tokens=2035
+  - [chain] input_guard  0 ms
+    - [chain] after_input_guard  0 ms
+  - [chain] supervisor  1191 ms tokens=660
+    - [chain] RunnableSequence  1190 ms tokens=660
+      - [llm] ChatOpenAI  1187 ms tokens=660
+      - [chain] RunnableLambda  0 ms
+    - [chain] route  0 ms
+  - [chain] researcher  2685 ms tokens=1375
+    - [tool] search_knowledge  314 ms
+    - [chain] RunnableSequence  1163 ms tokens=808
+      - [llm] ChatOpenAI  1161 ms tokens=808
+      - [chain] RunnableLambda  0 ms
+    - [llm] ChatOpenAI  1205 ms tokens=567
+  - [chain] output_guard  0 ms

@@ -1,0 +1,62 @@
+Loaded 5 MCP tools: ['get_ticket', 'update_ticket_status', 'search_tickets', 'get_customer', 'get_summary']
+
+[demo-1] (billing) Клієнт C-100: не списано платіж за тариф у вересні 2025. Перевір і скажи, що робити.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1296 ms  tools: -
+    [ 3] billing    planner        1251 ms  tools: -
+    [ 4] billing    executor       2449 ms  tools: get_customer
+    [ 5] billing    replanner      1043 ms  tools: -
+    [ 6] billing    executor       1744 ms  tools: lookup_payment
+    [ 7] billing    replanner      1142 ms  tools: -
+  -> agent=billing steps=6 trajectory=7 time=9.0s
+  ANSWER: Платіж за тариф у вересні 2025 для клієнта Олег Петренко (C-100) не був списаний через відмову банку (card_declined). Рекомендуємо перевірити дані картки або звернутися до банку й повторити оплату.
+
+[demo-2] (tech) Пристрій не вмикається після оновлення прошивки. Що робити?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1013 ms  tools: -
+    [ 3] tech       react_step     1244 ms  tools: search_knowledge
+    [ 4] tech       react_step     2523 ms  tools: -
+  -> agent=tech steps=3 trajectory=4 time=4.8s
+  ANSWER: Діагноз: Якщо пристрій не вмикається після оновлення прошивки, це може бути пов’язано з некоректним завершенням процесу оновлення або збоєм у системі.
+
+Кроки для вирішення:
+1. Затисніть кнопку живлення на 15 секунд для примусового перезапуску пристрою.
+2. Якщо пристрій все одно не вмикається, спробуйте виконати відновлення через режим recovery (інструкція для входу в recovery зазвичай є в документації пристрою).
+
+Якщо ці дії не допоможуть, повідомте, будь ласка, модель пристрою для детальніших інструкцій або зверніться до служби підтримки для подальшої діагностики.
+
+[demo-3] (researcher) Які правила повернення коштів за невикористаний період?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1359 ms  tools: -
+    [ 3] researcher search          124 ms  tools: search_knowledge
+    [ 4] researcher grade           758 ms  tools: -
+    [ 5] researcher resource          0 ms  tools: resource:faq://general
+    [ 6] researcher answer         1522 ms  tools: -
+  -> agent=researcher steps=3 trajectory=6 time=3.8s
+  ANSWER: За невикористаний період кошти повертаються пропорційно невикористаним дням. Запит на повернення потрібно подати протягом 14 днів після оплати. Повернення здійснюється на ту саму картку протягом 3-5 робочих днів. Разові послуги не підлягають поверненню [refund-policy].
+
+[demo-4] (tech+MCP) Який статус тікета TKT-002 і хто клієнт?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1083 ms  tools: -
+    [ 3] tech       react_step     1808 ms  tools: get_ticket
+    [ 4] tech       react_step     1699 ms  tools: get_customer
+    [ 5] tech       react_step     2022 ms  tools: -
+    [ 6] guardrail  output_guardrail      0 ms  tools: -
+  -> agent=tech steps=4 trajectory=6 time=6.6s
+  ANSWER: Статус тікета TKT-002: "В роботі" (in_progress).
+Клієнт: Марія Коваленко (рівень обслуговування silver, email: [EMAIL_REDACTED]).
+
+Якщо потрібні деталі по тікету або подальші дії — уточніть, будь ласка.
+
+[demo-5] (MCP) Клієнт C-100: покажи його тікети і перевір платіж за вересень 2025.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1466 ms  tools: -
+    [ 3] tech       react_step     2447 ms  tools: search_tickets, search_tickets
+    [ 4] tech       react_step     1756 ms  tools: -
+  -> agent=tech steps=3 trajectory=4 time=5.7s
+  ANSWER: У клієнта C-100 є такі тікети:
+1. TKT-001: "Не списано платіж за вересень" — статус: відкритий, категорія: оплати, пріоритет: високий.
+2. TKT-003: "Питання про зміну тарифу" — статус: вирішено, категорія: оплати, пріоритет: низький.
+
+Платіж за вересень 2025 року не був списаний — це підтверджує відкритий тікет TKT-001. Рекомендую дочекатися вирішення цього тікета або звернутися до підтримки для прискорення розгляду.
+Trajectory saved: C:\STUDY\AAD\aad-hm-final\trajectory.json (5 runs, 27 steps)

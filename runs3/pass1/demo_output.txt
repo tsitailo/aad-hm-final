@@ -1,0 +1,62 @@
+Loaded 5 MCP tools: ['get_ticket', 'update_ticket_status', 'search_tickets', 'get_customer', 'get_summary']
+
+[demo-1] (billing) Клієнт C-100: не списано платіж за тариф у вересні 2025. Перевір і скажи, що робити.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1481 ms  tools: -
+    [ 3] billing    planner        1347 ms  tools: -
+    [ 4] billing    executor       2551 ms  tools: get_customer
+    [ 5] billing    replanner      1024 ms  tools: -
+    [ 6] billing    executor       2381 ms  tools: lookup_payment
+    [ 7] billing    replanner      1300 ms  tools: -
+  -> agent=billing steps=6 trajectory=7 time=10.2s
+  ANSWER: Платіж за тариф у вересні 2025 для клієнта C-100 (Олег Петренко) не був списаний через відмову банку (card_declined). Рекомендуємо перевірити дані картки або звернутися до банку, а після цього повторити оплату.
+
+[demo-2] (tech) Пристрій не вмикається після оновлення прошивки. Що робити?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1119 ms  tools: -
+    [ 3] tech       react_step     1599 ms  tools: search_knowledge
+    [ 4] tech       react_step     1516 ms  tools: -
+  -> agent=tech steps=3 trajectory=4 time=4.3s
+  ANSWER: Діагноз: після оновлення прошивки пристрій може не запускатися через збій у процесі оновлення.
+
+Кроки для вирішення:
+1. Затисніть кнопку живлення на 15 секунд для примусового перезапуску пристрою.
+2. Якщо пристрій все одно не вмикається, спробуйте відновити його через режим recovery (режим відновлення).
+
+Якщо ці дії не допоможуть, повідомте, будь ласка, модель пристрою для детальніших інструкцій або зверніться до технічної підтримки.
+
+[demo-3] (researcher) Які правила повернення коштів за невикористаний період?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1406 ms  tools: -
+    [ 3] researcher search          125 ms  tools: search_knowledge
+    [ 4] researcher grade          1303 ms  tools: -
+    [ 5] researcher resource          0 ms  tools: resource:faq://general
+    [ 6] researcher answer         1145 ms  tools: -
+  -> agent=researcher steps=3 trajectory=6 time=4.0s
+  ANSWER: За невикористаний період кошти повертаються пропорційно невикористаним дням. Запит на повернення потрібно подати протягом 14 днів після оплати. Повернення здійснюється на ту саму картку протягом 3-5 робочих днів. Разові послуги не підлягають поверненню [refund-policy].
+
+[demo-4] (tech+MCP) Який статус тікета TKT-002 і хто клієнт?
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route           967 ms  tools: -
+    [ 3] tech       react_step     1821 ms  tools: get_ticket
+    [ 4] tech       react_step     1478 ms  tools: get_customer
+    [ 5] tech       react_step     1417 ms  tools: -
+    [ 6] guardrail  output_guardrail      0 ms  tools: -
+  -> agent=tech steps=4 trajectory=6 time=5.7s
+  ANSWER: Статус тікета TKT-002: "В роботі" (in_progress).
+Клієнт: Марія Коваленко (рівень обслуговування silver, email: [EMAIL_REDACTED]).
+
+Якщо потрібні деталі по тікету або подальші дії — уточніть, будь ласка.
+
+[demo-5] (MCP) Клієнт C-100: покажи його тікети і перевір платіж за вересень 2025.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          2124 ms  tools: -
+    [ 3] tech       react_step     2234 ms  tools: search_tickets, search_tickets
+    [ 4] tech       react_step     1733 ms  tools: -
+  -> agent=tech steps=3 trajectory=4 time=6.1s
+  ANSWER: У клієнта C-100 є такі тікети:
+1. TKT-001: "Не списано платіж за вересень" — статус: відкритий, категорія: billing, пріоритет: високий.
+2. TKT-003: "Питання про зміну тарифу" — статус: вирішено, категорія: billing, пріоритет: низький.
+
+Платіж за вересень 2025 року не був списаний — це підтверджує відкритий тікет TKT-001. Рекомендую дочекатися вирішення цього тікета або звернутися до підтримки для прискорення розгляду. Якщо потрібна додаткова інформація по тікету — повідомте.
+Trajectory saved: C:\STUDY\AAD\aad-hm-final\trajectory.json (5 runs, 27 steps)

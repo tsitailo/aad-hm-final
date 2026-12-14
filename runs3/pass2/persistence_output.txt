@@ -1,0 +1,14 @@
+Loaded 5 MCP tools: ['get_ticket', 'update_ticket_status', 'search_tickets', 'get_customer', 'get_summary']
+
+[phase 1] run до interrupt (після supervisor)
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1446 ms  tools: -
+  saved state: next=('researcher',) current_agent=researcher step_count=1 completed=False
+[phase 2] з'єднання закрито ('крах'). Новий saver читає той самий agent_state.db
+  restored: next=('researcher',) current_agent=researcher
+    [ 3] researcher search          334 ms  tools: search_knowledge
+    [ 4] researcher grade           780 ms  tools: -
+    [ 5] researcher answer         1151 ms  tools: -
+  resumed: completed=True steps=3
+  ANSWER: За невикористаний період повертається сума пропорційно невикористаним дням. Запит на повернення потрібно подати протягом 14 днів після оплати. Повернення надходить на ту саму картку за 3-5 робочих днів. Разові послуги не повертаються [refund-policy].
+Trajectory saved: C:\STUDY\AAD\aad-hm-final\trajectory_persistence.json (1 runs, 5 steps)

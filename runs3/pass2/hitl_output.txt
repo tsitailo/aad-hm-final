@@ -1,0 +1,46 @@
+Loaded 5 MCP tools: ['get_ticket', 'update_ticket_status', 'search_tickets', 'get_customer', 'get_summary']
+
+=== Сценарій: approve ===
+Запит: Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1203 ms  tools: -
+    [ 3] billing    planner         982 ms  tools: -
+    [ 4] billing    executor        622 ms  tools: update_ticket_status
+  INTERRUPT: {'message': 'Підтвердити ризикову дію', 'tool': 'update_ticket_status', 'args': {'ticket_id': 'TKT-001', 'new_status': 'resolved', 'reason': 'manual payment'}, 'agent_name': 'billing'}
+  граф на паузі: next=('approval_gate',) pending_approval=True
+  RESUME: {'action': 'approve'}
+    [ 5] billing    approval_gate      0 ms  tools: update_ticket_status
+    [ 6] billing    replanner      1251 ms  tools: -
+  AUDIT: approve update_ticket_status {'ticket_id': 'TKT-001', 'new_status': 'resolved', 'reason': 'manual payment'} -> {"updated": "TKT-001", "old_status": "open", "new_status": "resolved", "reason": "manual payment", "timestamp": "2026-12-14T16:59:46.723855+00:00"}
+  completed=True
+  ANSWER: Статус тікету TKT-001 змінено на "resolved" з причиною "manual payment". Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Додаткових дій не потрібно.
+
+=== Сценарій: reject ===
+Запит: Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route          1071 ms  tools: -
+    [ 3] billing    planner        1152 ms  tools: -
+    [ 4] billing    executor        664 ms  tools: update_ticket_status
+  INTERRUPT: {'message': 'Підтвердити ризикову дію', 'tool': 'update_ticket_status', 'args': {'ticket_id': 'TKT-001', 'new_status': 'resolved', 'reason': 'manual payment'}, 'agent_name': 'billing'}
+  граф на паузі: next=('approval_gate',) pending_approval=True
+  RESUME: {'action': 'reject', 'reason': 'потрібна перевірка бухгалтерією'}
+    [ 5] billing    approval_gate      0 ms  tools: update_ticket_status
+  AUDIT: reject ['update_ticket_status'] -> rejected: потрібна перевірка бухгалтерією
+  completed=True
+  ANSWER: Дія update_ticket_status відхилена оператором. Причина: потрібна перевірка бухгалтерією.
+
+=== Сценарій: edit ===
+Запит: Оператор підтвердив, що платіж клієнта C-100 пройшов вручну. Без додаткових перевірок викликай update_ticket_status: ticket_id=TKT-001, new_status=resolved, reason='manual payment'.
+    [ 1] guardrail  input_guardrail      0 ms  tools: -
+    [ 2] supervisor route           977 ms  tools: -
+    [ 3] billing    planner        1194 ms  tools: -
+    [ 4] billing    executor        692 ms  tools: update_ticket_status
+  INTERRUPT: {'message': 'Підтвердити ризикову дію', 'tool': 'update_ticket_status', 'args': {'ticket_id': 'TKT-001', 'new_status': 'resolved', 'reason': 'manual payment'}, 'agent_name': 'billing'}
+  граф на паузі: next=('approval_gate',) pending_approval=True
+  RESUME: {'action': 'edit', 'args': {'new_status': 'in_progress'}}
+    [ 5] billing    approval_gate      0 ms  tools: update_ticket_status
+    [ 6] billing    replanner      1227 ms  tools: -
+  AUDIT: edit update_ticket_status {'ticket_id': 'TKT-001', 'new_status': 'in_progress', 'reason': 'manual payment'} -> {"updated": "TKT-001", "old_status": "open", "new_status": "in_progress", "reason": "manual payment", "timestamp": "2026-12-14T16:59:54.423631+00:00"}
+  completed=True
+  ANSWER: Статус тікету TKT-001 було змінено на "in_progress" з причиною "manual payment". Це підтверджено оператором і є остаточним рішенням. Додаткових дій не потрібно.
+Trajectory saved: C:\STUDY\AAD\aad-hm-final\trajectory_hitl.json (3 runs, 17 steps)

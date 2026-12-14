@@ -1,0 +1,10 @@
+[12/14/26 18:56:41] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/14/26 18:56:45] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/14/26 18:56:53] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
