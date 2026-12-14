@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LangSmith: приватні посилання з id workspace
+trace_links.md
